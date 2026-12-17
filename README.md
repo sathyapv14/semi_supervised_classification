@@ -61,6 +61,22 @@ A local web app for trying the trained model: upload a photo (or use your webcam
 predicts the animal, with confidence, top-3 guesses, a chart of all classes, and a
 **rotation test** that shows the photo at 0°/90°/180°/270° with a prediction for each.
 
+![Animal classifier app: an elephant photo predicted as elephant with 83.9% confidence](docs/demo.png)
+
+**Rotation test:** the same photo at all four orientations gets the same prediction,
+thanks to rotation-robust training and rotation averaging.
+
+![Rotation test: elephant predicted at 84% at 0°, 90°, 180° and 270°](docs/rotation.png)
+
+<details>
+<summary>Probabilities for all 10 classes</summary>
+
+![Bar chart of class probabilities](docs/all_classes.png)
+
+</details>
+
+<sub>Demo photo from Unsplash.</sub>
+
 ### Run it
 Requires Python 3.10 or newer. In a terminal:
 
@@ -89,6 +105,7 @@ add `teacher_rot.pt` and `phase1_best.pt` to `models/` (see [models/README.md](m
 │   └── predict.py                   greyscale preprocessing + rotation-averaged prediction
 ├── models/                          trained checkpoints (.pt)
 ├── .streamlit/config.toml           app theme
+├── docs/                            screenshots for this README
 └── requirements.txt
 ```
 
