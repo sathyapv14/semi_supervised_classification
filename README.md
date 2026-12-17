@@ -56,12 +56,48 @@ validation set predicted test accuracy within 1–2 points.
 | Domain-shift fix | Greyscale + rotation training + rotated validation | Student +4 points over teacher |
 | Ensemble + 256 px input | Average 3 models | Test 84.16% → 86.31% |
 
-## Running it
-Open the notebook in Google Colab with a T4 GPU. The dataset was provided for the assessment
-and is not included in this repository.
+## Demo app (Streamlit)
+A local web app for trying the trained model: upload a photo (or use your webcam) and it
+predicts the animal, with confidence, top-3 guesses, a chart of all classes, and a
+**rotation test** that shows the photo at 0°/90°/180°/270° with a prediction for each.
+
+### Run it
+Requires Python 3.10 or newer. In a terminal:
+
+```
+git clone https://github.com/sathyapv14/semi_supervised_classification.git
+cd semi_supervised_classification
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+streamlit run app.py
+```
+On macOS / Linux, activate with `source .venv/bin/activate` instead.
+
+The app opens at http://localhost:8501. Press `Ctrl+C` in the terminal to stop it.
+The first install downloads about 300 MB (mostly PyTorch); after that it runs offline.
+
+The trained checkpoint `models/phase2_r1.pt` is included. To use the full 3-model ensemble,
+add `teacher_rot.pt` and `phase1_best.pt` to `models/` (see [models/README.md](models/README.md)).
+
+### Project structure
+```
+├── semi_supervised_resnet18.ipynb   training notebook (Colab)
+├── app.py                           Streamlit app
+├── src/
+│   ├── model.py                     builds ResNet-18 and loads checkpoints
+│   └── predict.py                   greyscale preprocessing + rotation-averaged prediction
+├── models/                          trained checkpoints (.pt)
+├── .streamlit/config.toml           app theme
+└── requirements.txt
+```
+
+## Training notebook
+Open `semi_supervised_resnet18.ipynb` in Google Colab with a T4 GPU. The dataset was provided
+for the assessment and is not included in this repository.
 
 ## Tech stack
-Python, PyTorch, torchvision, scikit-learn, pandas, Google Colab (T4 GPU)
+Python, PyTorch, torchvision, scikit-learn, pandas, Streamlit, Google Colab (T4 GPU)
 
 ## Next steps
 - FixMatch-style consistency training
